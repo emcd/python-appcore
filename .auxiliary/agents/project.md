@@ -33,6 +33,11 @@ logging setup, and environment handling for Python applications.
      Then link the note here, for example:
      - Team org, role ownership, signoff policy, and merge workflow: `coordination/general/<n>` -->
 
+- **Testing**: do not monkeypatch appcore modules under test. Patching
+  third-party libraries or the stdlib is tolerated where unavoidable
+  (e.g. `pathlib.Path.cwd` in distribution root-discovery tests) but
+  discouraged; prefer `pyfakefs` and dependency injection.
+
 ## nb Component Folders
 
 - `engine` — core preparation, state, application foundation
